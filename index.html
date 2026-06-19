@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常信息参照 · 乐鱼体育</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f2f0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #2e2e2d;
+            padding: 2rem 1.2rem;
+        }
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        /* hero */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.8rem 2.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e2e2df;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+        .hero-card:hover {
+            box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+        }
+        .hero-card h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1f1f1e;
+            margin-bottom: 0.75rem;
+        }
+        .hero-card .sub {
+            font-size: 1.1rem;
+            color: #5b5b58;
+            max-width: 70%;
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            .hero-card .sub {
+                max-width: 100%;
+            }
+            .hero-card h1 {
+                font-size: 1.8rem;
+            }
+        }
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 680px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .info-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem;
+            border: 1px solid #e7e7e4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.1s;
+        }
+        .info-card:hover {
+            box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+        .info-card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #2a2a28;
+            border-left: 4px solid #b8b8ae;
+            padding-left: 0.8rem;
+        }
+        .info-card p, .info-card ul {
+            font-size: 0.98rem;
+            color: #3e3e3c;
+        }
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-card li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #f0efec;
+        }
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        .tag {
+            display: inline-block;
+            background: #efeeeb;
+            border-radius: 40px;
+            padding: 0.1rem 0.9rem;
+            font-size: 0.8rem;
+            color: #4c4c49;
+            margin-right: 0.4rem;
+            margin-bottom: 0.3rem;
+        }
+        /* 横向卡片——自然链接段落 */
+        .link-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2rem;
+            border: 1px solid #e2e2df;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .link-card p {
+            margin-bottom: 1rem;
+        }
+        .link-card a {
+            color: #3b6e5e;
+            text-decoration: none;
+            border-bottom: 1px solid #c5d5cf;
+            padding-bottom: 1px;
+            font-weight: 450;
+        }
+        .link-card a:hover {
+            border-bottom-color: #3b6e5e;
+            background: #f3f6f0;
+        }
+        .link-card .sig {
+            display: inline-block;
+            background: #f0efec;
+            border-radius: 30px;
+            padding: 0.2rem 1.2rem;
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+        /* 小提示/faq区域 */
+        .faq-mini {
+            background: #ffffffd9;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #deddda;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .faq-mini h3 {
+            font-weight: 500;
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: #2f2f2c;
+        }
+        .faq-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eceae5;
+        }
+        .faq-item:last-child {
+            border: none;
+        }
+        .faq-q {
+            font-weight: 450;
+            color: #1f1f1d;
+        }
+        .faq-a {
+            color: #5c5c58;
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #deddd9;
+            margin: 1.8rem 0 1rem 0;
+        }
+        .footnote {
+            font-size: 0.85rem;
+            color: #7b7b76;
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+
+    <!-- hero 主视觉卡片 -->
+    <div class="hero-card">
+        <h1>体育资讯 · 日常参照</h1>
+        <div class="sub">
+            一份基于查询习惯整理的信息页，适合在浏览前做对照或延展阅读。
+        </div>
+    </div>
+
+    <!-- 用途卡片 + 适合人群 网格 -->
+    <div class="card-grid">
+        <div class="info-card">
+            <h2>查询与对照</h2>
+            <p>很多人在准备看比赛或回顾数据前，会先翻一翻信息卡片。这里列出几种常见用途：</p>
+            <ul>
+                <li><span class="tag">赛程</span> 快速确认下一轮时间</li>
+                <li><span class="tag">积分</span> 对照最新排名变化</li>
+                <li><span class="tag">阵容</span> 了解首发与替补情况</li>
+                <li><span class="tag">历史</span> 查阅往届交手记录</li>
+            </ul>
+            <p style="margin-top: 0.8rem; font-size:0.9rem;">信息本身是开放、克制的，适合作为出发前的一页概览。</p>
+        </div>
+
+        <div class="info-card">
+            <h2>适合哪类人</h2>
+            <p>这个页面是为那些偏好在阅读中做信息对照的人准备的 —— 不赶时间、不追浮夸数据，只是想在打开直播或讨论前，理顺背景。</p>
+            <ul>
+                <li>✔ 日常浏览体育新闻的读者</li>
+                <li>✔ 喜欢先看卡片再细读的长线用户</li>
+                <li>✔ 对赛事内容有延伸兴趣的人</li>
+                <li>✔ 希望保持信息节奏，不被弹窗打乱</li>
+            </ul>
+            <p style="margin-top: 0.6rem; font-size:0.9rem;">如果你习惯先看摘要再深入，这里会比较顺。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落卡片 （嵌入a标签）-->
+    <div class="link-card">
+        <p>
+            如果你想从日常资讯切换到更具体的平台界面，可以看看<a href="https://main-portal-leyu.com.cn">乐鱼体育</a>。
+            它本身是一个体育信息聚合的入口，适合在阅读完上面的对照卡之后，进一步浏览实时内容。
+        </p>
+        <p>
+            很多人在比赛日之前，会把「常规数据浏览」和「深度信息」分开处理。先看卡片，再进入类似
+            <a href="https://main-portal-leyu.com.cn">乐鱼体育</a> 这样的页面做延展，是不少用户习惯的节奏。
+            这里没有催促，也没有夸张引导，只是一个自然的跳转参照。
+        </p>
+        <div class="sig">📎 参照 · 叙事</div>
+    </div>
+
+    <!-- 小型 FAQ / 提示区域 (摘要) -->
+    <div class="faq-mini">
+        <h3>一些常见的延伸问题</h3>
+        <div class="faq-item">
+            <div class="faq-q">◈ 为什么需要单独做信息卡片？</div>
+            <div class="faq-a">一部分人习惯在查看详细数据前，先用卡片建立整体框架，让后续阅读更有方向感。这种方式更安静，没有强推送。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">◈ 这些信息多久更新一次？</div>
+            <div class="faq-a">这里的卡片内容偏向静态参照（类型与用途），不涉及实时比分。具体实时数据可以在更专业的赛事平台获取。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">◈ 和直接搜索有什么不同？</div>
+            <div class="faq-a">搜索通常是一次性的。这里的卡片更像一份案头便签，适合在浏览前后做对比阅读，减少反复查找。</div>
+        </div>
+    </div>
+
+    <hr>
+    <div class="footnote">
+        日常信息卡片 · 浅灰参照 · 无诱导内容 · 仅供阅读延伸
+    </div>
+
+</div>
+</body>
+</html>

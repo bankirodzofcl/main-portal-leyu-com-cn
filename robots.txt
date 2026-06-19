@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bankirodzofcl.github.io/main-portal-leyu-com-cn/sitemap.xml
