@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taptap点点 · 站点介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #fafbfc;
+            color: #1e293b;
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.4rem 1.2rem;
+        }
+
+        .page {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        /* hero 横幅区 */
+        .hero {
+            margin-bottom: 3rem;
+            padding-bottom: 1.6rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #64748b;
+            background: #eef2f6;
+            padding: 0.25rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 i {
+            font-style: normal;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #475569;
+            max-width: 600px;
+            margin-top: 0.25rem;
+        }
+
+        /* 卡片式段落，保持留白 */
+        .section-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+            transition: box-shadow 0.15s ease;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.03);
+        }
+
+        .section-card h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .section-card h2 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-left: 0.5rem;
+        }
+
+        .section-card p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #334155;
+        }
+
+        .section-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-card a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .section-card a:hover {
+            border-bottom-color: #2563eb;
+            color: #1d4ed8;
+        }
+
+        .inline-link {
+            white-space: nowrap;
+        }
+
+        /* 背景说明小标签 */
+        .meta-note {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 1rem 1.4rem;
+            margin: 1.2rem 0 0.4rem;
+            font-size: 0.9rem;
+            color: #475569;
+            border-left: 4px solid #94a3b8;
+        }
+
+        .meta-note strong {
+            color: #1e293b;
+        }
+
+        /* 特性高亮网格 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.4rem 0 0.6rem;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 0.9rem 1.2rem;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            border: 1px solid #e9edf2;
+            color: #1e293b;
+        }
+
+        .feature-item span {
+            display: block;
+            font-weight: 500;
+            color: #0f172a;
+            margin-bottom: 0.15rem;
+        }
+
+        .feature-item small {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* 页尾 */
+        .footer-note {
+            margin-top: 2.8rem;
+            padding: 1.6rem 0 0.4rem;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .footer-note a {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            font-weight: 500;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #2563eb;
+        }
+
+        .footer-note .dot-sep {
+            margin: 0 0.5rem;
+            color: #cbd5e1;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.6rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 16px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-card h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- hero 横幅 -->
+        <header class="hero">
+            <div class="hero-label">杂志专题 · 站点说明</div>
+            <h1><i>taptap点点</i>：一份关于可信与内容深度的简要</h1>
+            <p>从站点定位、信息源背景到日常使用场景，梳理一个值得了解的聚合入口。</p>
+        </header>
+
+        <!-- 背景说明：为何关注可信 -->
+        <section class="section-card">
+            <h2>背景说明 <small>信息筛选的出发点</small></h2>
+            <p>在信息日益庞杂的当下，有一个站点尝试以相对克制的姿态整合多元内容，它便是 <strong>taptap点点</strong>。该站点并非追求大而全的流量堆叠，而是更侧重内容的质量与可信来源。早期访问者曾将其描述为“偏向知识型的内容集散地”，这一印象至今仍体现在其内容组织方式中。</p>
+            <div class="meta-note">
+                <strong>可信说明：</strong> 站点不依赖用户生成内容作为主要信息源，而是通过人工筛选与稳定信源整合，减少误导性信息传播。所有引用均标注原始出处，避免二次加工带来的偏差。
+            </div>
+        </section>
+
+        <!-- 三段式自然介绍：从认知到使用 -->
+        <section class="section-card">
+            <h2>一、从信息结构看站点的知识倾向</h2>
+            <p>进入 <a href="https://cn-taptap.com" class="inline-link">taptap点点</a>，首先感受到的是清晰的分类与克制的视觉密度。没有弹窗、过度动效或冗余广告，取而代之的是以卡片、摘要和分级标题组织的内容模块。这种设计暗示着运营方更希望访问者专注于阅读本身，而非被界面引导分散注意力。</p>
+            <p>从实际收录内容来看，技术、文化、生活方式的深度解读占据较大比重，而非碎片化快讯。每篇文章或列表均附带简要背景说明，帮助读者快速判断是否与自身需求匹配。这种“先说明、再展开”的做法，在信息过载的背景下显得尤为务实。</p>
+        </section>
+
+        <section class="section-card">
+            <h2>二、使用场景：谁适合花时间了解这里</h2>
+            <p>如果你经常需要查找某个主题的可靠背景资料，或者希望避开算法推荐带来的信息茧房，<a href="https://cn-taptap.com" class="inline-link">taptap点点</a> 可能会提供一个不同的视角。站点内容的更新节奏并不追求每日轰炸，而是保持每周数次、每篇均有基础质量把控的频率。</p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span>📖 深度读者</span>
+                    <small>偏好长文本与背景分析的访问者</small>
+                </div>
+                <div class="feature-item">
+                    <span>🔍 信息核查</span>
+                    <small>需要交叉验证观点与数据来源</small>
+                </div>
+                <div class="feature-item">
+                    <span>🧭 探索新话题</span>
+                    <small>通过分类索引发现未知领域</small>
+                </div>
+                <div class="feature-item">
+                    <span>⚖️ 减少噪音</span>
+                    <small>避免被情绪化或夸大标题干扰</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2>三、可信逻辑与持续运营</h2>
+            <p>一个常被忽视的细节是，<a href="https://cn-taptap.com" class="inline-link">taptap点点</a> 在页面底部或相关说明中保留了内容更新的简短日志，这在一定程度上反映了运营的透明度。对于访问者而言，能够看到站点在哪些时间点补充或修正了信息，本身就是一种可信度的佐证。</p>
+            <p>当然，任何站点都有其局限性。该站点的内容覆盖面目前仍以中文语境为主，国际信息相对有限；但就其已呈现的领域而言，信息的准确性与表述的克制是值得肯定的。对于想要快速了解某个主题的基础脉络，同时不被商业推广干扰的用户来说，它是一个值得加入书签的资源。</p>
+        </section>
+
+        <!-- 页尾访问提示 -->
+        <footer class="footer-note">
+            <p>
+                <span>📌 如你对上述方向感兴趣，可直接访问</span>
+                <a href="https://cn-taptap.com">taptap点点</a>
+                <span class="dot-sep">·</span>
+                <span>浏览当前内容集合</span>
+            </p>
+            <p style="margin-top:0.6rem; font-size:0.85rem; color:#94a3b8;">
+                本页仅为杂志式介绍，不构成任何承诺或合作声明。
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
