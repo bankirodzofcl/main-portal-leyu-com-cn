@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>熊猫体育 – 运动资讯与赛事服务</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f1f3f5;
+      color: #1e1e2a;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉卡片 hero */
+    .hero-card {
+      background: linear-gradient(145deg, #fafbfc, #eef0f3);
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      border: 1px solid rgba(200, 204, 210, 0.5);
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.8rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .hero-card h1 {
+      font-size: 2.6rem;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: #202b3a;
+    }
+
+    .hero-card .sub {
+      font-size: 1.1rem;
+      color: #3d4b5a;
+      max-width: 36rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card .tagline {
+      display: inline-block;
+      background: #dde2e9;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #2c3a4a;
+    }
+
+    /* 通用卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .info-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e5e9ee;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.5rem 1.9rem;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+
+    .info-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0,0,0,0.02);
+      transform: translateY(-2px);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      font-weight: 520;
+      margin-bottom: 0.6rem;
+      color: #1d2a38;
+      border-left: 4px solid #b8c4d4;
+      padding-left: 0.7rem;
+    }
+
+    .info-card p {
+      color: #314151;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .info-card li {
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      position: relative;
+      font-size: 0.95rem;
+      color: #2c3d4e;
+    }
+
+    .info-card li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: #7f8f9f;
+      font-weight: bold;
+    }
+
+    .audience-tag {
+      display: inline-block;
+      background: #e9edf2;
+      border-radius: 30px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.8rem;
+      margin-right: 0.4rem;
+      margin-bottom: 0.3rem;
+      color: #1d2b3b;
+      border: 1px solid #d3dae2;
+    }
+
+    .link-sentence-wrap {
+      background: #f7f9fc;
+      border-radius: 20px;
+      border: 1px solid #e2e7ed;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+      padding: 2rem 2rem;
+      margin: 2.2rem 0 1.2rem;
+    }
+
+    .link-sentence-wrap p {
+      font-size: 1rem;
+      color: #2b3b4b;
+      margin-bottom: 0.75rem;
+    }
+
+    .link-sentence-wrap a {
+      color: #1f4e7a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #b0c6db;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .link-sentence-wrap a:hover {
+      color: #0f3b5e;
+      border-bottom-color: #1f4e7a;
+    }
+
+    .faq-mini {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #f4f6f9;
+      border-radius: 18px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #e1e6ec;
+    }
+
+    .faq-mini-item {
+      flex: 1 1 180px;
+    }
+
+    .faq-mini-item .q {
+      font-weight: 540;
+      font-size: 0.9rem;
+      color: #1e2e3f;
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-mini-item .a {
+      font-size: 0.85rem;
+      color: #435565;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #68798a;
+      text-align: center;
+      border-top: 1px solid #dee3e9;
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1.2rem; }
+      .hero-card { padding: 2rem 1.2rem; }
+      .hero-card h1 { font-size: 2rem; }
+      .link-sentence-wrap { padding: 1.5rem; }
+      .faq-mini { padding: 1.5rem; }
+    }
+
+    @media (min-width: 760px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-card .sub {
+        max-width: 45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- hero 主视觉卡片 -->
+  <div class="hero-card">
+    <h1>熊猫体育 · 运动入口</h1>
+    <div class="sub">
+      一个从资讯、赛事到日常练习的轻量内容站点。没有花哨的广告和夸大的口号，只做清晰的信息聚合与引导。
+    </div>
+    <div class="tagline">⚬ 资讯 · 赛程 · 社区 · 工具</div>
+  </div>
+
+  <!-- 用途卡片（信息卡片式） -->
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>赛程与结果查询</h3>
+      <p>聚合多项目比赛日历，涵盖足球、篮球、网球及部分国内联赛。更新频率稳定，方便快速掌握关键场次。</p>
+      <ul>
+        <li>周度赛历 & 实时比分</li>
+        <li>历史对阵与数据简表</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>运动知识 & 训练思路</h3>
+      <p>从基础动作拆解到简易训练计划，内容由爱好者与业余教练共同整理。不贩卖焦虑，只提供可验证的参考。</p>
+      <ul>
+        <li>训练动作库（图文+视频索引）</li>
+        <li>常见运动损伤预防笔记</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>爱好者交流区域</h3>
+      <p>非官方的讨论板块，用于约战、装备二手流转、场地拼团。每一条信息都经过基础审核，减少无效噪音。</p>
+      <ul>
+        <li>城市分区 & 运动分类</li>
+        <li>装备置换 / 闲置发布</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>轻量工具集合</h3>
+      <p>BMI 计算、跑步配速换算、运动补水建议表…… 都保持简单直白，没有弹窗或强制注册。</p>
+      <ul>
+        <li>在线计算器（健身相关）</li>
+        <li>运动记录 CSV 导出</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 适合人群卡片：紧凑显示 -->
+  <div class="info-card" style="margin-bottom: 2rem;">
+    <h3>适合哪些人？</h3>
+    <p style="margin-bottom: 0.5rem;">不论你是刚接触运动的初学者，还是已有固定习惯的爱好者，这里的内容维度都试图覆盖日常所需。</p>
+    <div>
+      <span class="audience-tag">🏃 跑步 / 健身入门</span>
+      <span class="audience-tag">⚽ 球类爱好者</span>
+      <span class="audience-tag">🧘 瑜伽 / 拉伸练习</span>
+      <span class="audience-tag">📊 数据控 & 技术分析</span>
+      <span class="audience-tag">👥 约运动 / 找组织</span>
+    </div>
+  </div>
+
+  <!-- 自然链接段落：嵌入 a 标签，文本必须为「熊猫体育」 -->
+  <div class="link-sentence-wrap">
+    <p>
+      如果你想进一步了解这个站点的内容逻辑、运动分类与更新节奏，可以花几分钟翻一翻
+      <a href="https://zh-c-pandasports.com">熊猫体育</a>
+      的各个版块。页面结构比较直接，没有复杂入口，适合慢慢浏览。
+    </p>
+    <p>
+      部分工具页面与赛事表格仍在完善中，但核心资讯与训练参考已经可用。像所有健康类信息源一样，请结合自身情况判断适用性。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要卡片 （克制、陈述语气） -->
+  <div class="faq-mini">
+    <div class="faq-mini-item">
+      <div class="q">内容更新频率？</div>
+      <div class="a">每周 2–4 篇新文章或数据更新，赛程在赛季期间保持每日同步。</div>
+    </div>
+    <div class="faq-mini-item">
+      <div class="q">是否需要注册？</div>
+      <div class="a">浏览全部公开内容无需注册。讨论区发帖需要简易账号（仅邮箱验证）。</div>
+    </div>
+    <div class="faq-mini-item">
+      <div class="q">信息可靠性</div>
+      <div class="a">数据来源标注在页面底部，训练内容经运动科学爱好者交叉核对，但不替代专业诊断。</div>
+    </div>
+    <div class="faq-mini-item">
+      <div class="q">移动端适配</div>
+      <div class="a">整站基于响应式设计，手机与平板均可正常阅读及操作。</div>
+    </div>
+  </div>
+
+  <!-- 脚注（仅备案感说明） -->
+  <div class="footer-note">
+    熊猫体育 · 独立运动信息站 · 非官方组织
+  </div>
+</div>
+</body>
+</html>
